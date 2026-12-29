@@ -1,0 +1,10 @@
+header {height: 15%;
+	   border: 8px outset rgb(25, 38, 59);
+	   padding: 2px;
+	   margin: 10px;
+	   position: absolute;
+	   left: 30px;
+	   right: 30px;
+	   top:3px;
+	   background-image: url(galileo_header.jpg);
+	   background-size: cover;}
