@@ -1,0 +1,130 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8">
+		<title>Domande a Galileo</title>
+		<style>
+		header
+		{
+			width: 95%;
+			height: 16%;
+			border: 8px outset rgb(28, 20, 17);
+			padding: 2px;
+			margin: 10px;
+			position: absolute;
+			left: 30px;
+			top:30px;
+			background-image: url(galileo_header2.jpg);
+			background-size: cover;
+		}
+		article 
+		{
+			width:95%;
+			border: 5px outset rgb(28, 20, 17);
+			padding: 5px;
+			margin: 10px;
+			height: 700px;
+			position: absolute;
+			background-color: rgb(32, 23, 24);
+			color: rgb(220, 220, 220);
+			left: 30px;
+			right: 30px;
+			top: 27%;
+		}
+		aside
+		{
+			width: 27%;
+			padding: 10px;
+			margin: 10px;
+			height: 40%;
+			position: absolute;
+			right: 5px;
+			top: 10px;
+			color: rgb(220, 220, 220)
+		}
+		body
+		{
+			background-image: url(galileo_bg.jpg); 
+			background-attachment: fixed; 
+			background-size: cover;
+			font-family: monospace;
+			font-size: 15px;
+		}
+		b
+		{
+			color: rgb(250,227,147);
+		}
+		.fonte 
+		{
+			font-size: 12px;
+			margin-left: 2em; <!-- rientro testo verso destra -->
+			font-family: "Courier";
+		}
+		.container 
+		{
+			position: absolute;
+			text-align: center;
+			color: black;
+			text-size: 30px;
+		}
+		.ciao 
+		{
+			position: absolute;
+			top: 200px;
+			right: 150px;
+			font-size: 25px;
+		}
+		</style>
+	</head>
+	<body onLoad="aggiornaContenuto3()";> <!-- evento 3: onLoad -->
+		<header></header>
+		
+		<article>
+			<div class="container">
+			<img id="immag" src="galileo_domande.jpg" style="margin-left: 50px; margin-top: 45px;"
+			onMouseOver="aggiornaContenuto2();"> 	<!-- evento 1: onMouseOver -->	
+			<div id="testo-saluto" class="ciao"></div>
+			</div>
+			
+			<aside align="justify">
+			<h2>Puoi rivolgere 3 domande a Galileo...</h2> 
+			<p>Il telescopio è propriamente una tua invenzione?</p> <button onClick="document.getElementById('immag').src='galileo_domande1.jpg'">CHIEDI</button> 
+			<p>Qual'è il rapporto tra scienza e religione?</p> <button onClick="document.getElementById('immag').src='galileo_domande2.jpg'">CHIEDI</button>		<!-- evento 2: onClick -->
+			<p>Perché scrivi in volgare e non in latino?</p> <button onClick="document.getElementById('immag').src='galileo_domande3.jpg'">CHIEDI</button>
+			<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+			
+			<p>Scrivi il tuo nome per farti salutare da Galileo:</p>
+			<input type="text" id="nomeInput" placeholder="Inserisci il tuo nome">
+			<button onclick="aggiornaContenuto()">Invia</button>
+			
+			</aside> 
+		</article>
+		<script>
+			function aggiornaContenuto() {
+            const nome = document.getElementById('nomeInput').value;
+
+            if (nome.trim() !== "") {	// trim() rimuove gli spazi vuoti da una stringa
+                const immagine = document.getElementById('immag');
+                immagine.src = "galileo_ciao.jpg";
+
+                const salutoDiv = document.getElementById('testo-saluto');
+                salutoDiv.textContent = "Ciao, " + nome + ".";
+            } else {
+                alert("Per favore, inserisci un nome valido.");		
+            }
+		}
+			function aggiornaContenuto2() {
+			const immagine = document.getElementById('immag');
+            immagine.src = "galileo_domande.jpg";
+			const salutoDiv = document.getElementById('testo-saluto');
+            salutoDiv.textContent = "";
+		}
+			function aggiornaContenuto3() {
+			const immagine = document.getElementById('immag');
+            immagine.src = "galileo_ciao.jpg";
+			const salutoDiv = document.getElementById('testo-saluto');
+            salutoDiv.textContent = "Ciao, io sono Galileo.";
+		}
+		</script>
+	</body>
+</html>
